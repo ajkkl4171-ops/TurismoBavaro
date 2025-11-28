@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bávaro Paradise | Punta Cana</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- ESTILOS EXTRA PARA EL CHAT -->
+    <style>
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0077b6;
+            color: #fff;
+            border-radius: 50px;
+            padding: 12px 18px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 2000;
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 320px;
+            max-height: 420px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 2000;
+        }
+
+        .chatbot-header {
+            background: #0077b6;
+            color: #fff;
+            padding: 10px 14px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header span {
+            font-size: 0.8rem;
+            font-weight: normal;
+            opacity: 0.85;
+        }
+
+        .chatbot-close {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .chatbot-messages {
+            padding: 10px;
+            flex: 1;
+            overflow-y: auto;
+            background: #f4f4f4;
+            font-size: 0.9rem;
+        }
+
+        .chatbot-input-area {
+            display: flex;
+            border-top: 1px solid #ddd;
+        }
+
+        .chatbot-input-area input {
+            flex: 1;
+            border: none;
+            padding: 10px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .chatbot-input-area button {
+            border: none;
+            padding: 0 14px;
+            background: #0077b6;
+            color: #fff;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .chat-msg {
+            margin-bottom: 8px;
+            display: flex;
+        }
+
+        .chat-msg.user {
+            justify-content: flex-end;
+        }
+
+        .chat-msg-text {
+            max-width: 80%;
+            padding: 6px 10px;
+            border-radius: 10px;
+            line-height: 1.3;
+        }
+
+        .chat-msg.bot .chat-msg-text {
+            background: #ffffff;
+            border: 1px solid #ddd;
+        }
+
+        .chat-msg.user .chat-msg-text {
+            background: #0077b6;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">BÁVARO PARADISE</div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#paisajes">Paisajes</a></li>
+                <li><a href="#actividades">Actividades</a></li>
+                <li><a href="#precios">Precios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1>Descubre la Magia de Bávaro, Punta Cana</h1>
+        <p>Arena blanca, aguas turquesas y una experiencia caribeña inolvidable te esperan.</p>
+        <a href="#actividades" class="btn">Explora Ahora</a>
+    </section>
+
+    <section id="paisajes" class="content-section">
+        <h2>🌴 Paisajes Icónicos</h2>
+        <div class="gallery">
+
+            <div class="card">
+                <h3>Playa Bávaro</h3>
+                <p>Kilómetros de arena fina bordeada de palmeras.</p>
+                <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?w=900&auto=format&fit=crop&q=80" alt="Playa Bávaro">
+            </div>
+
+            <div class="card">
+                <h3>Isla Saona</h3>
+                <p>Piscinas naturales y aguas cristalinas del Caribe.</p>
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&auto=format&fit=crop&q=80" alt="Isla Saona República Dominicana">
+            </div>
+
+            <div class="card">
+                <h3>Ojos Indígenas</h3>
+                <p>Reserva ecológica con lagunas de agua dulce.</p>
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900&auto=format&fit=crop&q=80" alt="Ojos Indígenas Punta Cana">
+            </div>
+
+        </div>
+    </section>
+
+    <section id="actividades" class="content-section bg-light">
+        <h2>🏄 Actividades y Aventuras</h2>
+        <ul>
+            <li><b>Snorkel y Buceo:</b> Explora arrecifes de coral vibrantes.</li>
+            <li><b>Paseos en Catamarán:</b> Navega en aguas azul turquesa.</li>
+            <li><b>Buggy Tours:</b> Recorridos emocionantes por la selva.</li>
+            <li><b>Vida Nocturna:</b> Ambientes caribeños y música tropical.</li>
+        </ul>
+    </section>
+
+    <!-- 🔥 TABLA DE PRECIOS -->
+    <section id="precios" class="content-section">
+        <h2>💵 Tabla de Precios – Excursión de 1 Día Completo</h2>
+        <p>Horario: <b>5:00 a.m. – 12:00 p.m.</b></p>
+
+        <table style="width:100%; border-collapse: collapse; margin-top: 20px;">
+            <tr style="background:#0077b6; color:white;">
+                <th style="padding:12px; border:1px solid #ddd;">Excursión / Servicio</th>
+                <th style="padding:12px; border:1px solid #ddd;">Incluye</th>
+                <th style="padding:12px; border:1px solid #ddd;">Precio (DOP)</th>
+            </tr>
+
+            <tr>
+                <td style="padding:12px; border:1px solid #ddd;">Tour Snorkel + Playa + Transporte</td>
+                <td style="padding:12px; border:1px solid #ddd;">
+                    Transporte ida/vuelta, equipo de snorkel, guía, bebidas refrescantes, snack ligero, seguro básico.
+                </td>
+                <td style="padding:12px; border:1px solid #ddd; font-weight:bold;">RD$ 2,500</td>
+            </tr>
+
+            <tr style="background:#f4f4f4;">
+                <td style="padding:12px; border:1px solid #ddd;">Paseo en Catamarán + Snorkel + Almuerzo ligero</td>
+                <td style="padding:12px; border:1px solid #ddd;">
+                    Transporte ida/vuelta, paseo en catamarán (~3 hrs), equipo snorkel, almuerzo ligero, guía.
+                </td>
+                <td style="padding:12px; border:1px solid #ddd; font-weight:bold;">RD$ 3,200</td>
+            </tr>
+
+            <tr>
+                <td style="padding:12px; border:1px solid #ddd;">Tour en Buggy + Playa</td>
+                <td style="padding:12px; border:1px solid #ddd;">
+                    Transporte, recorrido en buggy, visita a playa, guía, bebidas.
+                </td>
+                <td style="padding:12px; border:1px solid #ddd; font-weight:bold;">RD$ 2,800</td>
+            </tr>
+
+            <tr style="background:#f4f4f4;">
+                <td style="padding:12px; border:1px solid #ddd;">Paquete Día Completo</td>
+                <td style="padding:12px; border:1px solid #ddd;">
+                    Catamarán + snorkel + playa + almuerzo completo + transporte + fotos digitales.
+                </td>
+                <td style="padding:12px; border:1px solid #ddd; font-weight:bold;">RD$ 3,900</td>
+            </tr>
+
+            <tr>
+                <td style="padding:12px; border:1px solid #ddd;">Opción VIP</td>
+                <td style="padding:12px; border:1px solid #ddd;">
+                    Catamarán + snorkel + almuerzo buffet + open bar + fotos impresas + seguro ampliado.
+                </td>
+                <td style="padding:12px; border:1px solid #ddd; font-weight:bold;">RD$ 5,200</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- 🔥 FORMULARIO -->
+    <section id="contacto" class="content-section bg-light">
+        <h2>✉️ Planifica tu Viaje</h2>
+
+        <form id="consultaForm">
+            <input type="text" placeholder="Tu Nombre" required>
+            <input type="email" placeholder="Tu Email" required>
+            <textarea placeholder="Mensaje o Consulta"></textarea>
+            <button type="submit" class="btn">Enviar Consulta</button>
+        </form>
+
+        <p id="mensajeConfirmacion" style="display:none;margin-top:20px;font-size:1.2rem;color:#0077b6;font-weight:bold;">
+            ✔ Consulta enviada. Será atendida de 24 a 48 horas.
+        </p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Bávaro Paradise. Todos los derechos reservados.</p>
+        <p>Página creada por <b>Maxuel José Frías Polanco</b></p>
+    </footer>
+
+    <!-- 🔥 CHATBOT DE IA (SIMULADO) -->
+    <button class="chatbot-toggle" id="chatToggle">💬 Chat Bávaro AI</button>
+
+    <div class="chatbot-window" id="chatWindow">
+        <div class="chatbot-header">
+            Chat Bávaro AI
+            <span>Pregúntame por precios, horarios y más</span>
+            <button class="chatbot-close" id="chatClose">&times;</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="chat-msg bot">
+                <div class="chat-msg-text">
+                    ¡Hola! 👋 Soy tu asistente de Bávaro Paradise.<br>
+                    Puedes preguntarme por <b>precios</b>, <b>qué incluye cada excursión</b> o
+                    el <b>total por varias personas</b>.
+                    <br><br>
+                    Ejemplos:<br>
+                    - ¿Cuál es el precio del snorkel?<br>
+                    - ¿Qué incluye el paquete día completo?<br>
+                    - ¿Cuánto es el catamarán para 3 personas?
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input-area">
+            <input type="text" id="chatInput" placeholder="Escribe tu pregunta...">
+            <button id="chatSend">Enviar</button>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+    // 📨 Mensaje de confirmación del formulario
+    document.getElementById("consultaForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        document.getElementById("mensajeConfirmacion").style.display = "block";
+        e.target.reset();
+    });
+
+    // 🤖 LÓGICA DEL CHATBOT
+    const chatToggle = document.getElementById('chatToggle');
+    const chatWindow = document.getElementById('chatWindow');
+    const chatClose = document.getElementById('chatClose');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const chatSend = document.getElementById('chatSend');
+
+    chatToggle.addEventListener('click', () => {
+        chatWindow.style.display = 'flex';
+    });
+
+    chatClose.addEventListener('click', () => {
+        chatWindow.style.display = 'none';
+    });
+
+    chatSend.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            sendMessage();
+        }
+    });
+
+    function addMessage(text, from = 'bot') {
+        const msgDiv = document.createElement('div');
+        msgDiv.classList.add('chat-msg', from);
+
+        const textDiv = document.createElement('div');
+        textDiv.classList.add('chat-msg-text');
+        textDiv.innerHTML = text;
+
+        msgDiv.appendChild(textDiv);
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function sendMessage() {
+        const text = chatInput.value.trim();
+        if (!text) return;
+
+        // mensaje del usuario
+        addMessage(text, 'user');
+        chatInput.value = '';
+
+        // respuesta del bot
+        const respuesta = getBotResponse(text);
+        setTimeout(() => {
+            addMessage(respuesta, 'bot');
+        }, 300);
+    }
+
+    function getBotResponse(message) {
+        const msg = message.toLowerCase();
+
+        // Precios base en RD$
+        const precios = {
+            snorkel: 2500,
+            catamaran: 3200,
+            buggy: 2800,
+            paquete: 3900,
+            vip: 5200
+        };
+
+        // Hola / saludo
+        if (msg.includes('hola') || msg.includes('buenas') || msg.includes('saludo')) {
+            return '¡Hola! 😄 Estoy aquí para ayudarte con precios, horarios y detalles de las excursiones en Bávaro Paradise.';
+        }
+
+        // Horario
+        if (msg.includes('horario') || msg.includes('hora') || msg.includes('a qué hora')) {
+            return 'Nuestro tour de día completo es de <b>5:00 a.m. a 12:00 p.m.</b> incluyendo transporte, actividades y tiempo en la playa.';
+        }
+
+        // Preguntas generales de precios
+        if (msg.includes('precio') || msg.includes('cuánto cuesta') || msg.includes('cuanto cuesta')) {
+            if (msg.includes('snorkel')) {
+                return 'El <b>Tour Snorkel + Playa + Transporte</b> cuesta <b>RD$ 2,500</b> por persona.';
+            }
+            if (msg.includes('catamarán') || msg.includes('catamaran')) {
+                return 'El <b>Paseo en Catamarán + Snorkel + Almuerzo ligero</b> cuesta <b>RD$ 3,200</b> por persona.';
+            }
+            if (msg.includes('buggy')) {
+                return 'El <b>Tour en Buggy + Playa</b> cuesta <b>RD$ 2,800</b> por persona.';
+            }
+            if (msg.includes('paquete') || msg.includes('día completo') || msg.includes('dia completo')) {
+                return 'El <b>Paquete Día Completo</b> cuesta <b>RD$ 3,900</b> por persona.';
+            }
+            if (msg.includes('vip')) {
+                return 'La <b>Opción VIP</b> cuesta <b>RD$ 5,200</b> por persona.';
+            }
+            return 'Manejamos varios precios según la excursión: snorkel RD$ 2,500, catamarán RD$ 3,200, buggy RD$ 2,800, paquete día completo RD$ 3,900 y VIP RD$ 5,200 por persona.';
+        }
+
+        // Cálculo por cantidad de personas
+        const numero = parseInt(msg.match(/\d+/)?.[0]);
+        if (!isNaN(numero)) {
+            let tipo = null;
+            let base = 0;
+
+            if (msg.includes('snorkel')) {
+                tipo = 'Tour Snorkel + Playa + Transporte';
+                base = precios.snorkel;
+            } else if (msg.includes('catamarán') || msg.includes('catamaran')) {
+                tipo = 'Paseo en Catamarán + Snorkel + Almuerzo ligero';
+                base = precios.catamaran;
+            } else if (msg.includes('buggy')) {
+                tipo = 'Tour en Buggy + Playa';
+                base = precios.buggy;
+            } else if (msg.includes('paquete') || msg.includes('día completo') || msg.includes('dia completo')) {
+                tipo = 'Paquete Día Completo';
+                base = precios.paquete;
+            } else if (msg.includes('vip')) {
+                tipo = 'Opción VIP';
+                base = precios.vip;
+            }
+
+            if (tipo && base > 0) {
+                const total = base * numero;
+                return `Para <b>${numero} persona(s)</b> en <b>${tipo}</b> el total aproximado es de <b>RD$ ${total.toLocaleString('es-DO')}</b>.`;
+            }
+        }
+
+        // Qué incluye cada cosa
+        if (msg.includes('qué incluye') || msg.includes('que incluye') || msg.includes('incluye')) {
+            if (msg.includes('snorkel')) {
+                return 'El <b>Tour Snorkel + Playa + Transporte</b> incluye: transporte ida/vuelta, equipo de snorkel, guía, bebidas refrescantes, snack ligero y seguro básico.';
+            }
+            if (msg.includes('catamarán') || msg.includes('catamaran')) {
+                return 'El <b>Paseo en Catamarán + Snorkel + Almuerzo ligero</b> incluye: transporte ida/vuelta, paseo en catamarán (~3 hrs), equipo de snorkel, almuerzo ligero y guía.';
+            }
+            if (msg.includes('buggy')) {
+                return 'El <b>Tour en Buggy + Playa</b> incluye: transporte, recorrido en buggy por la zona, visita a playa, guía y bebidas.';
+            }
+            if (msg.includes('paquete') || msg.includes('día completo') || msg.includes('dia completo')) {
+                return 'El <b>Paquete Día Completo</b> incluye: catamarán, snorkel, tiempo en playa, almuerzo completo, transporte y fotos digitales.';
+            }
+            if (msg.includes('vip')) {
+                return 'La <b>Opción VIP</b> incluye: catamarán, snorkel, playa, almuerzo buffet, open bar, fotos impresas y seguro ampliado.';
+            }
+            return 'Cada excursión incluye al menos transporte, guía y actividades principales. Si me dices el nombre (snorkel, catamarán, buggy, paquete día completo o VIP) te detallo más. 😉';
+        }
+
+        // Contacto / reserva
+        if (msg.includes('contacto') || msg.includes('reserv') || msg.includes('reserva')) {
+            return 'Para reservar, completa el formulario en la sección <b>Contacto</b> con tu nombre, correo y consulta. Te responderemos en un plazo de <b>24 a 48 horas</b>.';
+        }
+
+        // Gracias
+        if (msg.includes('gracias') || msg.includes('grcs')) {
+            return '¡Con gusto! 😄 Si tienes otra duda sobre precios, horarios o excursiones, solo pregúntame.';
+        }
+
+        // Respuesta por defecto
+        return 'Estoy diseñado para ayudarte con <b>precios</b>, <b>qué incluye cada excursión</b>, <b>horarios</b> y <b>totales por varias personas</b> en Bávaro Paradise. Intenta preguntarme, por ejemplo: “precio del snorkel”, “paquete día completo para 4 personas” o “qué incluye el tour en buggy”.';
+    }
+    </script>
+
+</body>
+</html>
